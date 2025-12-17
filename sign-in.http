@@ -1,0 +1,57 @@
+POST http://localhost:3000/api/v1/sign_in
+Content-Type: application/json
+
+{"user":{
+  "email": "bob@railsassist.com",
+  "password": "password"}
+}
+
+### sign up
+POST http://localhost:3000/api/v1/sign_up
+Content-Type: application/json
+
+{    "email": "bob@railsassist.com",
+    "password": "password",
+    "name": "test2"
+  
+}
+
+
+### chat取得
+GET http://localhost:3000/api/v1/chats
+
+
+### chat送信
+POST http://localhost:3000/api/v1/chats
+Content-Type: application/json
+
+
+{
+  "message": "音楽を聞きながら運動した"
+}
+
+### 現在のモンスター取得リクエスト
+GET http://localhost:3000/api/v1/current_monster
+
+
+### モンスター作成
+POST http://localhost:3000/api/v1/new_monster
+Content-Type: application/json
+
+{"name": "hoge"}
+
+### 進化リクエスト
+POST http://localhost:3000/api/v1/evolve
+
+### Email登録リクエスト
+POST http://localhost:3000/api/v1/email_registration
+Content-Type: application/json
+
+{"email": "brandnew@railsassist.com"}
+
+### OTP確認リクエスト
+POST http://localhost:3000/api/v1/email_confirmation
+Content-Type: application/json
+
+{"email": "brandnew@railsassist.com",
+ "verification_code": "685459"}

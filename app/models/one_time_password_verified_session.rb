@@ -1,0 +1,2 @@
+class OneTimePasswordVerifiedSession < ApplicationRecord
+end

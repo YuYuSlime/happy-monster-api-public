@@ -1,0 +1,21 @@
+#!/bin/bash -e
+
+# デバッグ用
+set -e
+
+echo "[docker-entrypoint] starting with args: $*" 1>&2
+echo "[docker-entrypoint] RAILS_ENV=$RAILS_ENV DB_HOST=$DB_HOST DB_NAME_PRODUCTION=$DB_NAME_PRODUCTION" 1>&2
+
+set -x
+# Enable jemalloc for reduced memory usage and latency.
+if [ -z "${LD_PRELOAD+x}" ]; then
+    LD_PRELOAD=$(find /usr/lib -name libjemalloc.so.2 -print -quit)
+    export LD_PRELOAD
+fi
+
+# If running the rails server then create or migrate existing database
+if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+  ./bin/rails db:prepare
+fi
+
+exec "${@}"
