@@ -44,7 +44,7 @@ gem "rack-cors", "~> 3.0"
 gem "rspec-rails", "~> 8.0", ">= 8.0.2"
 gem "dotenv", "~> 3.1", ">= 3.1.8"
 gem "pg", "~> 1.6", ">= 1.6.2"
-gem "openai", "~> 0.36.0"
+gem "openai", "~> 0.41.0"
 
 
 group :development, :test do
